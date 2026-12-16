@@ -4,7 +4,7 @@
  */
 
 /** Adresse de la page de dons. Vide : pas de lien. */
-export const DONATE_URL = '';
+export const DONATE_URL = 'https://ko-fi.com/camgenerator';
 
 /** Lien de dons (chaîne vide si aucune adresse n'est renseignée). */
 export function donateLink(url: string = DONATE_URL): string {
