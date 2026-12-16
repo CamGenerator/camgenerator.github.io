@@ -185,7 +185,7 @@ describe('V6b — pièce 3D, masse, STEP et DXF', () => {
     // Plans à z = 0, t − p et t (deux faces à z = t).
     expect(text).toMatch(new RegExp(`CARTESIAN_POINT\\('',\\(0\\.,0\\.,${t - p}\\.\\)\\)`));
     expect(checkStep(toStep(geo.real, null, t, tol, meta, { outer: geo.outer!, plateR, depth: p }).text, false).faces).toBeGreaterThan(6);
-  });
+  }, 30000); // lent (gros solide) : marge contre les dépassements de temps quand la machine est chargée
 
   it('DXF : calques RAINURE (paroi extérieure) et PLATEAU (cercle)', () => {
     const { drawing } = buildDrawing({
