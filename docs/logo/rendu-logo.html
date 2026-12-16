@@ -3,11 +3,11 @@
 <div id="out" style="display:flex;gap:16px;align-items:flex-end;padding:16px;flex-wrap:wrap"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const RX=0.30, RY=0.58, W=1400;
+const RX=0.30, RY=0.58, W=1800;
 const cv=document.createElement('canvas');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
 R.setPixelRatio(1);R.setSize(W,W,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
-const S=new THREE.Scene();const H=95,tgt=new THREE.Vector3(0,30,0);
+const S=new THREE.Scene();const H=130,tgt=new THREE.Vector3(0,30,0);
 const C=new THREE.OrthographicCamera(-H,H,H,-H,1,2000);
 C.position.set(0,30+600*Math.sin(RX),600*Math.cos(RX));C.lookAt(tgt);
 S.add(new THREE.AmbientLight(0xffffff,0.38));
@@ -29,6 +29,25 @@ sh.closePath();const hole=new THREE.Path();hole.absarc(0,0,5.5,0,Math.PI*2,true)
 const cg=new THREE.ExtrudeGeometry(sh,{depth:13,bevelEnabled:true,bevelThickness:1.3,bevelSize:1.3,bevelSegments:1,curveSegments:64,steps:1});cg.translate(0,0,-6.5);
 add(cg,red);
 const yTop=47.8;add(new THREE.BoxGeometry(44,4.5,16),blk,[0,yTop+2.25,0]);add(new THREE.CylinderGeometry(4.6,4.6,40,48),blk,[0,yTop+24.5,0]);
+// Graphique quadrillé de la loi de mouvement, en arrière-plan (?graph=1 ; ?graph=0 pour l'ancien logo).
+const GRAPH=!/graph=0/.test(location.search);
+if(GRAPH){
+ const law=[];let sMax=0;for(let d=0;d<=360;d+=2){const f=(270-d)*Math.PI/180;let h=-1e9;for(const p of hull)h=Math.max(h,p[0]*Math.cos(f)+p[1]*Math.sin(f));law.push(h-17);sMax=Math.max(sMax,h-17)}
+ const tw=1600,th=1100,tc=document.createElement('canvas');tc.width=tw;tc.height=th;const g=tc.getContext('2d');
+ g.fillStyle='#fbfbf7';g.fillRect(0,0,tw,th);
+ const L0=150,R0=tw-70,T0=90,B0=th-140,X=d=>L0+(R0-L0)*d/360,Y=s=>B0-(B0-T0)*s/(sMax*1.15);
+ for(let i=0;i<=48;i++){const x=L0+(R0-L0)*i/48;g.strokeStyle=i%6?'#d3deec':'#9db2cf';g.lineWidth=i%6?2:4;g.beginPath();g.moveTo(x,T0);g.lineTo(x,B0);g.stroke()}
+ const ny=Math.round((B0-T0)/((R0-L0)/48));for(let j=0;j<=ny;j++){const y=B0-j*(R0-L0)/48;if(y<T0-1)break;g.strokeStyle=j%6?'#d3deec':'#9db2cf';g.lineWidth=j%6?2:4;g.beginPath();g.moveTo(L0,y);g.lineTo(R0,y);g.stroke()}
+ g.strokeStyle='#202122';g.lineWidth=7;g.beginPath();g.moveTo(L0,T0-30);g.lineTo(L0,B0);g.lineTo(R0+30,B0);g.stroke();
+ g.fillStyle='#202122';g.beginPath();g.moveTo(L0,T0-60);g.lineTo(L0-16,T0-22);g.lineTo(L0+16,T0-22);g.fill();g.beginPath();g.moveTo(R0+60,B0);g.lineTo(R0+22,B0-16);g.lineTo(R0+22,B0+16);g.fill();
+ g.font='bold 64px Arial';g.fillText('s',L0-100,T0+20);g.fillText('θ',R0-10,B0+100);g.font='48px Arial';g.textAlign='center';for(const d of [0,90,180,270,360])g.fillText(String(d),X(d),B0+64);
+ g.strokeStyle='#c4161c';g.lineWidth=14;g.lineJoin='round';g.lineCap='round';g.beginPath();law.forEach((s,i)=>{const x=X(i*2),y=Y(s);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+ const tex=new THREE.CanvasTexture(tc);tex.anisotropy=R.capabilities.getMaxAnisotropy();
+ const side=new THREE.MeshStandardMaterial({color:0xe8e8e4,roughness:0.6,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const face=new THREE.MeshStandardMaterial({map:tex,roughness:0.7,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const pw=96,ph=66,pg=new THREE.BoxGeometry(pw,ph,1.6);const pm=new THREE.Mesh(pg,[side,side,side,side,face,side]);pm.castShadow=true;pm.receiveShadow=true;
+ const pgp=new THREE.Group();pgp.add(pm);pgp.add(new THREE.LineSegments(new THREE.EdgesGeometry(pg,25),edgeM));pgp.position.set(+((location.search.match(/px=(-?[0-9.]+)/)||[0,-14])[1]),-18.35+ph/2,-34);G.add(pgp);
+}
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.ShadowMaterial({opacity:0.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-18.35;floor.receiveShadow=true;S.add(floor);
 function shot(withShadow){floor.visible=withShadow;R.render(S,C);
  const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.drawImage(cv,0,0);
@@ -43,6 +62,7 @@ function make(s,size,margin,bg){const o=document.createElement('canvas');o.width
  x.drawImage(src,ss[0],ss[1],ss[2],ss[2],0,0,size,size);return o}
 async function save(name,canvas){const b=await new Promise(r=>canvas.toBlob(r,'image/png'));await fetch('/save/'+name,{method:'POST',body:b});const im=new Image();im.src=canvas.toDataURL();im.title=name;im.style.width=Math.min(canvas.width,260)+'px';im.style.background='#fff';document.getElementById('out').appendChild(im)}
 (async()=>{const a=shot(true),b=shot(false);
+ if(/apercu/.test(location.search)){const tag=(location.search.match(/px=(-?[0-9.]+)/)||[0,''])[1];await save('apercu'+tag+'-logo-512.png',make(a,512,0.04,null));await save('apercu'+tag+'-favicon-64.png',make(a,64,0.0,null));document.title='fini';return}
  await save('logo-512.png',make(a,512,0.04,null));
  await save('kofi-1024.png',make(a,1024,0.12,'#ffffff'));
  await save('apple-touch-icon.png',make(a,180,0.08,'#ffffff'));

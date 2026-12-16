@@ -14,7 +14,7 @@ export function mountHome(root: HTMLElement, store: Store): void {
   root.innerHTML = `
     <div class="home">
       <main class="home-main">
-        <h1 class="home-title"><img class="home-logo" src="/logo-512.png" alt="" width="64" height="64" />Cam Generator</h1>
+        <h1 class="home-title"><img class="home-logo" src="/logo-512.png" alt="" width="84" height="84" />Cam Generator</h1>
         <div class="home-figure">${illustration}</div>
         <div class="home-unit">
           <span class="home-unit-lbl">Unité du projet</span>
