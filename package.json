@@ -1,6 +1,7 @@
 {
   "name": "cam-generator",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "description": "Générateur de cames circulaires en ligne : loi s(θ), profil, vérifications, exports.",
   "type": "module",

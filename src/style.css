@@ -481,6 +481,9 @@ canvas.ex-3d:active { cursor: grabbing; }
 .mc-speed .kind-select { margin: 0; height: 30px; }
 .mc-dl { width: 100%; margin-top: 12px; }
 .ex-bonus-lbl { color: var(--text2); }
+/* Lien de dons (affiché seulement si une adresse est renseignée dans donate.ts). */
+.donate { color: #c2185b; font-weight: 700; }
+.ex-bonus .donate { margin-right: auto; }
 .ex-bonus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 10px; border-top: 1px solid var(--grid); font-size: 13px; }
 .cp-bonus { display: block; margin-top: 8px; text-align: center; font-size: 13px; }
 /* Écran Loi : bouton « Suivant » en bas du panneau Came. */

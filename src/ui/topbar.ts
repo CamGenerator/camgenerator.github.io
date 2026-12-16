@@ -4,6 +4,7 @@
  */
 
 import { UNIT_ORDER, unit, unitName } from './units';
+import { donateLink } from './donate';
 
 /** Écran affiché : les 3 étapes du parcours, puis les 2 bonus. */
 export type Page = 'loi' | 'came' | 'export' | 'animation' | 'machine';
@@ -55,5 +56,6 @@ export function topbarHtml(active: Page): string {
   </header>`;
 }
 
-export const FOOTER_HTML =
-  '<footer class="ed-footer">Gratuit · open source · sans compte · sans crédits · tous les calculs se font dans votre navigateur</footer>';
+export const FOOTER_HTML = `<footer class="ed-footer">Gratuit · open source (licence MIT) · sans compte · sans crédits · tous les calculs se font dans votre navigateur${
+  donateLink() ? ` · ${donateLink()}` : ''
+}</footer>`;

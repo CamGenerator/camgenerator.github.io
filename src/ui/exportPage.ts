@@ -33,6 +33,7 @@ import { CAM_KEYS, EXPORT_KEYS, defaultGrooveDepth, defaultRollerD, sketchSource
 import { parseNumber } from '../core/csv';
 import { fromU, showU, toU, unit, unitSymbol } from './units';
 import { FOOTER_HTML, topbarHtml } from './topbar';
+import { donateLink } from './donate';
 
 type Format = 'dxf' | 'fusion' | 'csv' | 'svg' | 'step' | 'stl' | '3mf';
 const SOLID_FORMATS: readonly string[] = ['step', 'stl', '3mf'];
@@ -95,7 +96,7 @@ export class ExportPage {
             <div class="ex-options ex-part" data-ref="part"></div>
             <div class="ex-options" data-ref="options"></div>
             <div class="ex-stats" data-ref="stats"></div>
-            <div class="ex-bonus"><span class="ex-bonus-lbl">Plus :</span>
+            <div class="ex-bonus">${donateLink()}<span class="ex-bonus-lbl">Plus :</span>
               <a href="#/animation">Voir la came tourner ›</a>
               <a href="#/machine">Machine à dessiner ›</a></div>
           </div>

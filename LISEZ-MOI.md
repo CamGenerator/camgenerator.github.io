@@ -22,3 +22,6 @@ Autres commandes : `npm test` (tests), `npm run build` (version à mettre en lig
 
 ## Garder son travail
 Le travail est gardé automatiquement dans le navigateur (chaque navigateur garde le sien ; il est perdu si on efface les données du navigateur). Pour garder une loi à part : **Exporter CSV** dans l'onglet « Points imposés », puis **Importer CSV** pour la reprendre.
+
+## Licence
+Code sous licence **MIT** (fichier `LICENSE`) : chacun peut l'utiliser, le modifier et le redistribuer, à condition de garder la mention de la licence.
