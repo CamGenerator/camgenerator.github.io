@@ -1,10 +1,10 @@
 /**
- * Accueil (maquette validée telle quelle) : titre, image d'une came en construction,
+ * Accueil : titre, animation en boucle (loi qui se dessine, came qui se construit puis tourne avec un galet),
  * 3 gros boutons qui ouvrent le même éditeur sur des onglets différents.
  */
 
-import illustration from '../assets/accueil-came.svg?raw';
 import type { Store } from './store';
+import { mountHomeAnim } from './homeAnim';
 import { FOOTER_HTML } from './topbar';
 import { UNIT_ORDER, unitName } from './units';
 
@@ -15,7 +15,7 @@ export function mountHome(root: HTMLElement, store: Store): void {
     <div class="home">
       <main class="home-main">
         <h1 class="home-title"><img class="home-logo" src="/logo-512.png" alt="" width="84" height="84" />Cam Generator</h1>
-        <div class="home-figure">${illustration}</div>
+        <div class="home-figure"></div>
         <div class="home-unit">
           <span class="home-unit-lbl">Unité du projet</span>
           <span class="seg" role="group" aria-label="Unité du projet">${UNIT_ORDER.map(
@@ -40,6 +40,7 @@ export function mountHome(root: HTMLElement, store: Store): void {
       </main>
       ${FOOTER_HTML}
     </div>`;
+  mountHomeAnim(root.querySelector<HTMLElement>('.home-figure')!);
   root.querySelectorAll<HTMLButtonElement>('[data-home-unit]').forEach((b) =>
     b.addEventListener('click', () => store.set({ unit: b.dataset.homeUnit as Store['state']['unit'] })),
   );
