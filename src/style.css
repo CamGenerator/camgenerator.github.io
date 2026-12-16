@@ -30,7 +30,8 @@ button, input { font: inherit; color: inherit; }
   flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: clamp(16px, 4vh, 56px) 32px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 3vh, 36px);
 }
-.home-title { margin: 0; font: 700 44px var(--sans); letter-spacing: -0.01em; }
+.home-title { margin: 0; font: 700 44px var(--sans); letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.home-logo { width: 64px; height: 64px; }
 .home-figure { width: 100%; }
 .home-unit { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; }
 .home-unit-lbl { font: 600 15px var(--sans); }
@@ -57,8 +58,8 @@ button, input { font: inherit; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 700 20px var(--serif); }
 .brand:hover { text-decoration: none; }
-.brand-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); position: relative; }
-.brand-dot::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+/* Logo : came rouge en 3D et suiveur à plateau (public/*.png, rendu 3D). */
+.brand-logo { width: 28px; height: 28px; display: block; }
 .nav-wrap { display: flex; align-items: center; gap: 28px; margin: 0 auto; }
 .steps { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
 /* Onglet « Plus » : à part des étapes (trait vertical) ; menu ouvert au survol, au clic ou au clavier. */

@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>logo</title></head>
+<body style="margin:0;background:#eee">
+<div id="out" style="display:flex;gap:16px;align-items:flex-end;padding:16px;flex-wrap:wrap"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const RX=0.30, RY=0.58, W=1400;
+const cv=document.createElement('canvas');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,W,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+const S=new THREE.Scene();const H=95,tgt=new THREE.Vector3(0,30,0);
+const C=new THREE.OrthographicCamera(-H,H,H,-H,1,2000);
+C.position.set(0,30+600*Math.sin(RX),600*Math.cos(RX));C.lookAt(tgt);
+S.add(new THREE.AmbientLight(0xffffff,0.38));
+const d1=new THREE.DirectionalLight(0xffffff,0.95);d1.position.set(-90,170,130);d1.castShadow=true;
+Object.assign(d1.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:1,far:800});d1.shadow.mapSize.set(4096,4096);d1.shadow.radius=5;d1.shadow.bias=-0.0005;S.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(120,-40,90);S.add(d2);
+const G=new THREE.Group();G.rotation.set(0,RY,0);S.add(G);
+const mat=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+const red=mat(0xc4161c,0.15,0.38),blk=mat(0x262626,0.45,0.35);
+const edgeM=new THREE.LineBasicMaterial({color:0x000000});
+function add(geo,m,pos,rot){const me=new THREE.Mesh(geo,m);me.castShadow=true;const g=new THREE.Group();g.add(me);g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),edgeM));if(pos)g.position.set(...pos);if(rot)g.rotation.set(...rot);G.add(g)}
+const sh=new THREE.Shape();const N=220;
+for(let i=0;i<N;i++){const t=i/N*2*Math.PI,r=25+20*Math.pow((1+Math.sin(t))/2,3);const x=r*Math.cos(t),y=r*Math.sin(t);i?sh.lineTo(x,y):sh.moveTo(x,y)}
+sh.closePath();const hole=new THREE.Path();hole.absarc(0,0,7,0,Math.PI*2,true);sh.holes.push(hole);
+const cg=new THREE.ExtrudeGeometry(sh,{depth:16,bevelEnabled:true,bevelThickness:1.3,bevelSize:1.3,bevelSegments:1,curveSegments:64,steps:1});cg.translate(0,0,-8);
+add(cg,red);
+const yTop=46.3;add(new THREE.BoxGeometry(52,4.5,18),blk,[0,yTop+2.25,0]);add(new THREE.CylinderGeometry(4.6,4.6,40,48),blk,[0,yTop+24.5,0]);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.ShadowMaterial({opacity:0.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-26.35;floor.receiveShadow=true;S.add(floor);
+function shot(withShadow){floor.visible=withShadow;R.render(S,C);
+ const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.drawImage(cv,0,0);
+ const d=x.getImageData(0,0,W,W).data;let x0=W,y0=W,x1=0,y1=0;
+ for(let y=0;y<W;y++)for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+ return {c,x0,y0,x1,y1}}
+function make(s,size,margin,bg){const o=document.createElement('canvas');o.width=o.height=size;const x=o.getContext('2d');
+ if(bg){x.fillStyle=bg;x.fillRect(0,0,size,size)}const w=s.x1-s.x0+1,h=s.y1-s.y0+1,side=Math.max(w,h)*(1+2*margin);
+ const sx=s.x0+w/2-side/2,sy=s.y0+h/2-side/2;x.imageSmoothingQuality='high';
+ // réduction par étapes pour un rendu net en petit
+ let src=s.c,ss=[sx,sy,side];let cur=side;while(cur/2>size){const t=document.createElement('canvas');t.width=t.height=Math.round(cur/2);const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,ss[0],ss[1],ss[2],ss[2],0,0,t.width,t.height);src=t;ss=[0,0,t.width];cur=t.width}
+ x.drawImage(src,ss[0],ss[1],ss[2],ss[2],0,0,size,size);return o}
+async function save(name,canvas){const b=await new Promise(r=>canvas.toBlob(r,'image/png'));await fetch('/save/'+name,{method:'POST',body:b});const im=new Image();im.src=canvas.toDataURL();im.title=name;im.style.width=Math.min(canvas.width,260)+'px';im.style.background='#fff';document.getElementById('out').appendChild(im)}
+(async()=>{const a=shot(true),b=shot(false);
+ await save('logo-512.png',make(a,512,0.04,null));
+ await save('kofi-1024.png',make(a,1024,0.12,'#ffffff'));
+ await save('apple-touch-icon.png',make(a,180,0.08,'#ffffff'));
+ await save('favicon-32.png',make(a,32,0.0,null));
+ await save('favicon-32-sans-ombre.png',make(b,32,0.0,null));
+ await save('favicon-64.png',make(a,64,0.0,null));
+ document.title='fini';})();
+</script></body></html>
