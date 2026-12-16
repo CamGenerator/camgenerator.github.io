@@ -221,6 +221,8 @@ export class ExportPage {
     root.querySelector<HTMLElement>('[data-ref="canvas"]')!.hidden = mode !== '2d';
     root.querySelector<HTMLElement>('[data-ref="canvas3d"]')!.hidden = mode !== '3d';
     root.querySelector<HTMLElement>('[data-ref="hint3d"]')!.hidden = mode !== '3d';
+    // Le plan était caché (taille nulle) : le remesurer avant de le dessiner.
+    if (mode === '2d') this.hc.resize();
     this.renderTexts();
     this.requestRender();
   }

@@ -20,6 +20,8 @@ export class HiDpiCanvas {
       onResize();
     });
     this.observer.observe(canvas.parentElement ?? canvas);
+    // Le canvas lui-même aussi : un canvas caché (taille 0) puis affiché doit être remesuré.
+    if (canvas.parentElement) this.observer.observe(canvas);
     this.resize();
   }
 
