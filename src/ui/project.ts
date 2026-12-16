@@ -3,6 +3,8 @@
  * et le lien de partage ont été retirés le 16/12/2026 : le travail est gardé dans le navigateur.)
  */
 
+import { askDonateAfterDownload } from './donate';
+
 /** Message bref en bas de l'écran (3 s). */
 export function toast(text: string, kind: 'ok' | 'err' = 'ok'): void {
   const el = document.createElement('div');
@@ -24,4 +26,5 @@ export function downloadText(filename: string, data: string | ArrayBuffer | Uint
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  askDonateAfterDownload();
 }
