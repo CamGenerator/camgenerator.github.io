@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cam Generator – Étape 4 : export</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#3366CC;text-decoration:none}a:hover{text-decoration:underline}
+.mono{font-family:Menlo,Consolas,'Courier New',monospace}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:2px;font:700 14px Arial,Helvetica,sans-serif;border:1px solid #A2A9B1;background:#F8F9FA;color:#202122;cursor:pointer;box-sizing:border-box;text-decoration:none}
+.btn-p{background:#3366CC;border-color:#3366CC;color:#FFFFFF}.btn-p:hover{color:#FFFFFF;background:#2A4B8D;text-decoration:none}
+.panel{background:#FFFFFF;border:1px solid #A2A9B1;border-radius:2px;box-sizing:border-box}
+.lbl{font:700 13px Arial,Helvetica,sans-serif;color:#54595D;margin:0}
+.field{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 10px;border:1px solid #A2A9B1;border-radius:2px;font:400 14px Menlo,Consolas,monospace;color:#202122;background:#FFFFFF;box-sizing:border-box}
+.tool{width:44px;height:44px;border-radius:2px;border:1px solid transparent;background:transparent;display:flex;align-items:center;justify-content:center;color:#202122;cursor:pointer}
+.tool-on{background:#EAF3FF;border-color:#3366CC;color:#3366CC}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #A2A9B1;background:#F8F9FA}
+.t th,.t td{padding:6px 10px;text-align:left;vertical-align:top;border-top:1px solid #A2A9B1;border-left:1px solid #A2A9B1;font-size:15px;line-height:1.45}
+.t th:first-child,.t td:first-child{border-left:0}.t thead th{border-top:0;background:#EAECF0;font-weight:700}
+.t tbody th{font-weight:700}
+.ib{border-collapse:separate;border-spacing:0}.ib th,.ib td{padding:4px 6px;text-align:left;vertical-align:top;font-size:14px}.ib th{font-weight:700}
+</style>
+</helmet>
+<div style="width:100%;min-height:900px;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#202122;background:#FFFFFF">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:10px 28px;background:#FFFFFF;border-bottom:1px solid #C8CCD1">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;color:#202122;text-decoration:none">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 C23 3 27 9 26 15 C25 22 19 27 13 26 C7 25 3 20 4 14 C5 8 9 3 15 3 Z" fill="#3366CC"></path><circle cx="15" cy="15" r="3.2" fill="#fff"></circle></svg>
+<span style="font:700 20px Georgia,'Times New Roman',serif">Cam Generator</span></a>
+<nav aria-label="Étapes" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="Editeur.dc.html" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 6px;text-decoration:none;color:#202122;font:600 14px Arial,Helvetica,sans-serif"><span style="width:26px;height:26px;border-radius:2px;background:#202122;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px">1</span>Loi s(θ)</a><span aria-hidden="true" style="width:28px;height:2px;background:#A2A9B1"></span><a href="Came.dc.html" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 6px;text-decoration:none;color:#202122;font:600 14px Arial,Helvetica,sans-serif"><span style="width:26px;height:26px;border-radius:2px;background:#202122;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px">2</span>Came</a><span aria-hidden="true" style="width:28px;height:2px;background:#A2A9B1"></span><a href="Animation.dc.html" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 6px;text-decoration:none;color:#202122;font:600 14px Arial,Helvetica,sans-serif"><span style="width:26px;height:26px;border-radius:2px;background:#202122;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px">3</span>Animation</a><span aria-hidden="true" style="width:28px;height:2px;background:#A2A9B1"></span><a href="Export.dc.html" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 6px;text-decoration:none;color:#202122;font:600 14px Arial,Helvetica,sans-serif"><span style="width:26px;height:26px;border-radius:2px;background:#3366CC;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px">4</span>Export</a></nav>
+<div style="display:flex;gap:10px"><button class="btn">Ouvrir</button><button class="btn">Enregistrer</button></div>
+</header>
+<main style="flex:1;display:flex;flex-wrap:wrap;gap:20px;padding:20px 28px 28px;box-sizing:border-box">
+<section class="panel" style="flex:1 1 440px;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:flex-start">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h1 style="margin:0;font:600 22px Georgia,'Times New Roman',serif">Aperçu 3D</h1><span style="font-size:13px;color:#54595D">Glisser pour tourner · molette pour zoomer</span></div>
+<svg viewBox="0 0 300 300" style="width:100%;max-width:520px;height:auto;margin:0 auto;display:block;background:#FFFFFF;border:1px solid #C8CCD1" role="img" aria-label="Aperçu 3D de la came extrudée">
+<g transform="translate(150 162) scale(0.92 0.62) translate(-150 -150)">
+<path d="M213.0,150.0 L213.0,147.8 L212.8,145.6 L214.5,143.2 L217.8,140.5 L221.1,137.5 L224.2,134.2 L227.2,130.8 L230.0,127.1 L232.6,123.2 L235.1,119.0 L237.4,114.7 L239.4,110.2 L241.3,105.5 L242.9,100.6 L244.3,95.5 L245.5,90.3 L246.4,85.0 L247.1,79.5 L247.4,73.9 L247.5,68.2 L247.3,62.4 L246.9,56.5 L230.2,66.9 L227.3,64.2 L224.2,61.5 L221.1,59.0 L217.9,56.6 L214.6,54.2 L211.2,52.1 L207.8,50.0 L204.2,48.0 L200.6,46.2 L197.0,44.5 L193.3,42.9 L189.5,41.5 L185.7,40.2 L181.8,39.0 L177.9,37.9 L174.0,37.0 L170.1,36.3 L166.1,35.6 L162.1,35.1 L158.1,34.8 L154.0,34.6 L150.0,34.5 L146.0,36.8 L142.3,39.2 L138.6,41.7 L135.2,44.4 L131.9,47.1 L128.7,49.9 L125.7,52.7 L122.9,55.6 L120.3,58.6 L117.9,61.7 L115.4,64.3 L113.1,67.0 L110.9,69.8 L108.8,72.6 L107.0,75.4 L105.2,78.2 L103.5,81.1 L102.0,83.9 L100.6,86.8 L99.4,89.7 L98.0,92.3 L96.8,94.9 L95.6,97.5 L94.6,100.1 L93.7,102.8 L92.7,105.3 L91.9,107.8 L91.2,110.3 L90.5,112.8 L90.0,115.4 L89.3,117.7 L88.7,120.1 L88.1,122.5 L87.7,124.8 L87.3,127.2 L86.9,129.5 L86.5,131.8 L86.2,134.1 L86.0,136.4 L85.9,138.7 L85.8,141.0 L85.9,143.3 L86.0,145.5 L86.2,147.8 L86.5,150.0 L86.5,152.2 L86.6,154.4 L86.8,156.6 L87.1,158.8 L87.4,161.0 L87.1,163.4 L86.9,165.7 L86.8,168.1 L86.8,170.5 L86.9,173.0 L86.1,175.8 L85.5,178.7 L85.1,181.7 L84.7,184.7 L84.5,187.8 L84.3,191.1 L84.2,194.4 L84.3,197.8 L84.5,201.2 L84.8,204.7 L84.6,208.9 L84.6,213.2 L84.8,217.5 L85.2,221.9 L85.9,226.4 L87.0,230.6 L88.4,234.8 L90.0,239.0 L91.8,243.1 L93.8,247.3 L96.6,250.4 L99.6,253.4 L102.6,256.4 L105.9,259.2 L109.2,262.0 L113.0,263.7 L116.9,265.4 L120.9,266.9 L124.9,268.2 L128.9,269.4 L133.2,269.8 L137.4,270.0 L141.6,270.0 L145.8,269.9 L150.0,269.7 L154.1,268.5 L158.2,267.1 L162.1,265.6 L166.0,264.0 L169.8,262.2 L173.1,258.9 L176.3,255.4 L179.2,251.9 L182.0,248.4 L184.5,244.7 L186.5,240.4 L188.4,236.1 L189.9,231.8 L191.2,227.5 L192.3,223.2 L193.7,220.0 L195.0,216.8 L196.2,213.5 L197.1,210.3 L197.9,207.1 L198.6,204.0 L199.2,200.9 L199.5,197.8 L199.8,194.8 L199.9,191.8 L201.0,189.8 L202.0,187.8 L202.9,185.7 L203.8,183.6 L204.6,181.5 L205.6,179.6 L206.6,177.6 L207.6,175.6 L208.4,173.6 L209.2,171.5 L209.9,169.5 L210.6,167.4 L211.1,165.2 L211.6,163.1 L212.0,160.9 L212.4,158.8 L212.7,156.6 L212.8,154.4 L213.0,152.2 Z" fill="#72777D" transform="translate(0 22)"></path>
+<path d="M213.0,150.0 L213.0,147.8 L212.8,145.6 L214.5,143.2 L217.8,140.5 L221.1,137.5 L224.2,134.2 L227.2,130.8 L230.0,127.1 L232.6,123.2 L235.1,119.0 L237.4,114.7 L239.4,110.2 L241.3,105.5 L242.9,100.6 L244.3,95.5 L245.5,90.3 L246.4,85.0 L247.1,79.5 L247.4,73.9 L247.5,68.2 L247.3,62.4 L246.9,56.5 L230.2,66.9 L227.3,64.2 L224.2,61.5 L221.1,59.0 L217.9,56.6 L214.6,54.2 L211.2,52.1 L207.8,50.0 L204.2,48.0 L200.6,46.2 L197.0,44.5 L193.3,42.9 L189.5,41.5 L185.7,40.2 L181.8,39.0 L177.9,37.9 L174.0,37.0 L170.1,36.3 L166.1,35.6 L162.1,35.1 L158.1,34.8 L154.0,34.6 L150.0,34.5 L146.0,36.8 L142.3,39.2 L138.6,41.7 L135.2,44.4 L131.9,47.1 L128.7,49.9 L125.7,52.7 L122.9,55.6 L120.3,58.6 L117.9,61.7 L115.4,64.3 L113.1,67.0 L110.9,69.8 L108.8,72.6 L107.0,75.4 L105.2,78.2 L103.5,81.1 L102.0,83.9 L100.6,86.8 L99.4,89.7 L98.0,92.3 L96.8,94.9 L95.6,97.5 L94.6,100.1 L93.7,102.8 L92.7,105.3 L91.9,107.8 L91.2,110.3 L90.5,112.8 L90.0,115.4 L89.3,117.7 L88.7,120.1 L88.1,122.5 L87.7,124.8 L87.3,127.2 L86.9,129.5 L86.5,131.8 L86.2,134.1 L86.0,136.4 L85.9,138.7 L85.8,141.0 L85.9,143.3 L86.0,145.5 L86.2,147.8 L86.5,150.0 L86.5,152.2 L86.6,154.4 L86.8,156.6 L87.1,158.8 L87.4,161.0 L87.1,163.4 L86.9,165.7 L86.8,168.1 L86.8,170.5 L86.9,173.0 L86.1,175.8 L85.5,178.7 L85.1,181.7 L84.7,184.7 L84.5,187.8 L84.3,191.1 L84.2,194.4 L84.3,197.8 L84.5,201.2 L84.8,204.7 L84.6,208.9 L84.6,213.2 L84.8,217.5 L85.2,221.9 L85.9,226.4 L87.0,230.6 L88.4,234.8 L90.0,239.0 L91.8,243.1 L93.8,247.3 L96.6,250.4 L99.6,253.4 L102.6,256.4 L105.9,259.2 L109.2,262.0 L113.0,263.7 L116.9,265.4 L120.9,266.9 L124.9,268.2 L128.9,269.4 L133.2,269.8 L137.4,270.0 L141.6,270.0 L145.8,269.9 L150.0,269.7 L154.1,268.5 L158.2,267.1 L162.1,265.6 L166.0,264.0 L169.8,262.2 L173.1,258.9 L176.3,255.4 L179.2,251.9 L182.0,248.4 L184.5,244.7 L186.5,240.4 L188.4,236.1 L189.9,231.8 L191.2,227.5 L192.3,223.2 L193.7,220.0 L195.0,216.8 L196.2,213.5 L197.1,210.3 L197.9,207.1 L198.6,204.0 L199.2,200.9 L199.5,197.8 L199.8,194.8 L199.9,191.8 L201.0,189.8 L202.0,187.8 L202.9,185.7 L203.8,183.6 L204.6,181.5 L205.6,179.6 L206.6,177.6 L207.6,175.6 L208.4,173.6 L209.2,171.5 L209.9,169.5 L210.6,167.4 L211.1,165.2 L211.6,163.1 L212.0,160.9 L212.4,158.8 L212.7,156.6 L212.8,154.4 L213.0,152.2 Z" fill="#C8CCD1" stroke="#202122" stroke-width="1.2"></path>
+<circle cx="150" cy="150" r="8.4" fill="#FFFFFF"></circle></g></svg>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;color:#202122"><span class="mono">R0 50 mm</span><span class="mono">épaisseur 10 mm</span><span class="mono">alésage Ø8</span><span class="mono">suiveur : pointe</span></div>
+</section>
+<aside style="flex:1 1 440px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font:600 20px Georgia,'Times New Roman',serif">Exporter</h2>
+<div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #6485D1;border-radius:2px;background:#EAF3FF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">DXF</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">DXF</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Profil + alésage, en mm. Pour la découpe laser, la CNC et les logiciels de CAO.</p></div>
+<button class="btn btn-p">Télécharger</button></div><div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #C8CCD1;border-radius:2px;background:#FFFFFF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">STEP</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">STEP</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Solide 3D exact pour SolidWorks, Fusion 360, CATIA ou FreeCAD.</p></div>
+<button class="btn">Télécharger</button></div><div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #C8CCD1;border-radius:2px;background:#FFFFFF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">STL</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">STL</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Pièce extrudée prête à imprimer en 3D.</p></div>
+<button class="btn">Télécharger</button></div><div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #C8CCD1;border-radius:2px;background:#FFFFFF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">3MF</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">3MF</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Pour Bambu Studio et les trancheurs récents.</p></div>
+<button class="btn">Télécharger</button></div><div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #C8CCD1;border-radius:2px;background:#FFFFFF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">CSV</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">CSV Fusion 360</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Points X, Y, Z en cm pour le script ImportSplineCSV.</p></div>
+<button class="btn">Télécharger</button></div><div style="display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #C8CCD1;border-radius:2px;background:#FFFFFF">
+<span class="mono" style="flex:none;width:64px;height:44px;border-radius:2px;background:#202122;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">SVG</span>
+<div style="flex:1;min-width:0"><p style="margin:0;font:600 16px Arial,Helvetica,sans-serif">SVG</p><p style="margin:2px 0 0;font-size:14px;color:#54595D;line-height:1.4">Profil vectoriel pour un rapport ou une présentation.</p></div>
+<button class="btn">Télécharger</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:6px"><button class="btn">Copier le lien de partage</button><button class="btn">Enregistrer le projet (.json)</button></div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T20:09:58Z"
+ },
+ "title": "Cam Generator – maquettes",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Accueil",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Editeur.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "1 · Loi s(θ)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Came.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "2 · Came",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Animation.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "3 · Animation + oscilloscope",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Export.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "4 · Export",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Editeur.dc.html",
+  "Came.dc.html",
+  "Animation.dc.html",
+  "Export.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Cam Generator — parcours utilisateur",
+   "kind": "title1",
+   "maxW": 7520
+  }
+ },
+ "designSystems": []
+}
