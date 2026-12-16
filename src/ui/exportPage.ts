@@ -88,6 +88,7 @@ export class ExportPage {
             <canvas data-ref="canvas3d" class="ex-3d" aria-label="Came en 3D : glisser pour tourner, molette pour zoomer"></canvas>
             <span class="ex-hint3d muted" data-ref="hint3d">glisser : tourner · molette : zoom · double-clic : vue de départ</span>
           </div>
+          <div class="ex-plan-extras" data-ref="planExtras" hidden></div>
           <div class="ex-info mono" data-ref="info"></div>
         </section>
         <section class="ex-side">
@@ -221,6 +222,7 @@ export class ExportPage {
     root.querySelector<HTMLElement>('[data-ref="canvas"]')!.hidden = mode !== '2d';
     root.querySelector<HTMLElement>('[data-ref="canvas3d"]')!.hidden = mode !== '3d';
     root.querySelector<HTMLElement>('[data-ref="hint3d"]')!.hidden = mode !== '3d';
+    root.querySelector<HTMLElement>('[data-ref="planExtras"]')!.hidden = mode !== '2d';
     // Le plan était caché (taille nulle) : le remesurer avant de le dessiner.
     if (mode === '2d') this.hc.resize();
     this.renderTexts();
@@ -292,6 +294,12 @@ export class ExportPage {
         .map(([v, label]) => `<button data-opt="${name}" data-v="${v}" class="${v === current ? 'on' : ''}">${label}</button>`)
         .join('')}</span>`;
     const roller = st.follower === 'roller';
+    // Éléments facultatifs du plan : sous l'aperçu (vue Plan seulement), on voit tout de suite leur effet.
+    this.el.root.querySelector<HTMLElement>('[data-ref="planExtras"]')!.innerHTML = `
+      <span class="ex-plan-lbl">Ajouter au plan :</span>
+      ${roller ? `<label class="check"><input type="checkbox" data-extra="pitch" ${st.exportExtras.pitch ? 'checked' : ''}> Courbe primitive (centre du galet)</label>` : ''}
+      <label class="check"><input type="checkbox" data-extra="baseCircle" ${st.exportExtras.baseCircle ? 'checked' : ''}> Cercle de base</label>
+      <label class="check"><input type="checkbox" data-extra="marks" ${st.exportExtras.marks ? 'checked' : ''}> Repères (axe et 0°)</label>`;
     this.el.options.innerHTML = `
       <div class="ex-opt"><span class="field-lbl">Unité des fichiers</span>
         <span class="ex-unit"><strong>${UNITS[unit()].label}</strong> (unité du projet, à changer en haut de l’écran) · STEP et STL en mm, CSV Fusion 360 en cm</span></div>
@@ -299,11 +307,6 @@ export class ExportPage {
         ${seg('quality', QUALITY_ORDER.map((q) => [q, `${QUALITIES[q].label} · ${QUALITIES[q].n}`]), st.exportQuality)}</div>
       <div class="ex-opt"><span class="field-lbl">Tracé du profil (DXF, SVG)</span>
         ${seg('mode', [['segments', 'Segments'], ['arcs', 'Arcs tangents']], st.exportMode)}</div>
-      <div class="ex-opt ex-checks">
-        ${roller ? `<label class="check"><input type="checkbox" data-extra="pitch" ${st.exportExtras.pitch ? 'checked' : ''}> Courbe primitive (centre du galet)</label>` : ''}
-        <label class="check"><input type="checkbox" data-extra="baseCircle" ${st.exportExtras.baseCircle ? 'checked' : ''}> Cercle de base</label>
-        <label class="check"><input type="checkbox" data-extra="marks" ${st.exportExtras.marks ? 'checked' : ''}> Repères (axe et 0°)</label>
-      </div>
       ${
         this.store.camConfig().groove
           ? `<div class="ex-opt"><span class="field-lbl">Paroi des CSV (une courbe par fichier)</span>
