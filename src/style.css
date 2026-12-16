@@ -602,3 +602,95 @@ h3.section .help-q { vertical-align: 2px; }
 .hs-txt { font: 11px sans-serif; fill: #202122; }
 .hs-strong { font-weight: 700; fill: #d73333; }
 .hs-muted { fill: #54595d; }
+
+/* ======================================================================
+   Style « Atelier CAO » (16/12/2026, choix de l'auteur) : assorti au logo.
+   Fond d'application gris clair, panneaux blancs avec barre de titre grise,
+   boutons légèrement en relief, rouge du logo pour l'étape active et l'action
+   principale ; le bleu reste pour les liens et la sélection (comme en CAO).
+   ====================================================================== */
+:root {
+  --app: #e9eaec;
+  --accent: #c4161c;
+  --accent-dark: #8d0f14;
+  --accent-light: #fdeaea;
+  --bevel-top: #ffffff;
+  --bevel-bot: #e6e7ea;
+  --frame: #a9adb4;
+}
+html, body { background: var(--app); }
+.home, .ed { background: var(--app); }
+
+/* Barre du haut : bandeau clair en relief. */
+.topbar {
+  background: linear-gradient(#fbfbfc, #eeeff1); border-bottom: 1px solid var(--frame);
+  box-shadow: inset 0 -2px 0 #dcdde0, 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.brand { font-family: var(--sans); font-weight: 700; }
+
+/* Étapes : boutons en relief ; l'écran ouvert est rouge. */
+.step {
+  border-radius: 3px; border-color: var(--frame); background: linear-gradient(var(--bevel-top), var(--bevel-bot));
+  box-shadow: inset 0 1px 0 #fff;
+}
+.step-num { border-radius: 2px; background: #d5d7db; color: #3d4045; }
+.step.on { background: linear-gradient(#d62a30, var(--accent)); border-color: var(--accent-dark); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.step.on .step-num { background: #fff; color: var(--accent); }
+a.step:hover { color: var(--accent-dark); background: linear-gradient(#fff, var(--accent-light)); border-color: var(--accent); }
+a.step:hover .step-num { background: #fff; color: var(--accent); }
+.more { border-left-color: var(--frame); }
+.more.on .more-btn { color: var(--accent); }
+.more:hover .more-btn, .more:focus-within .more-btn { background: linear-gradient(var(--bevel-top), var(--bevel-bot)); border-color: var(--frame); border-radius: 3px; }
+.more-menu { border-color: var(--frame); border-radius: 3px; }
+
+/* Onglets de l'éditeur : onglet ouvert blanc, posé sur la page (comme un classeur de CAO). */
+.tabs { background: #f3f4f5; border-bottom-color: var(--frame); }
+.tab { border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; margin-bottom: -1px; }
+.tab.on { color: var(--text); background: #fff; border-color: var(--frame); border-bottom: 1px solid #fff; box-shadow: inset 0 3px 0 var(--accent); }
+
+/* Panneaux : blancs, cadre gris, barre de titre grise. */
+.panel { background: #fff; border-color: var(--frame); border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); overflow: hidden; }
+.panel-head { background: linear-gradient(#f7f7f8, #e9eaed); border-bottom: 1px solid #c9ccd1; padding: 8px 14px 7px; }
+.panel-head h2 { font: 700 15px var(--sans); }
+h3.section { font: 700 13.5px var(--sans); text-transform: none; border-bottom-color: #c9ccd1; }
+.toolbar { background: linear-gradient(90deg, #f3f4f5, #e9eaed); border-right-color: #c9ccd1; }
+
+/* Boutons : légèrement en relief ; l'action principale est rouge. */
+.btn { border-radius: 3px; border-color: var(--frame); background: linear-gradient(var(--bevel-top), var(--bevel-bot)); box-shadow: inset 0 1px 0 #fff; }
+.btn:hover { background: linear-gradient(#fff, #dfe1e5); }
+.btn:active { background: #dcdee2; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15); }
+.btn-p, .btn-p:disabled { background: linear-gradient(#d62a30, var(--accent)); border-color: var(--accent-dark); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.btn-p:hover { background: linear-gradient(#c92026, #a8121a); }
+.btn:disabled { background: #eceef0; }
+
+/* Interrupteurs (choix à plusieurs boutons, outils, formes d'axe) : bouton enfoncé, bleu de sélection. */
+.seg { border-color: var(--frame); border-radius: 3px; overflow: hidden; }
+.seg button { background: linear-gradient(var(--bevel-top), var(--bevel-bot)); border-left-color: var(--frame); }
+.seg button:hover { background: linear-gradient(#fff, #dfe1e5); }
+.seg button.on { background: #d6e4f7; color: #10325f; box-shadow: inset 0 2px 3px rgba(16, 50, 95, 0.25); }
+.tool.on { background: #d6e4f7; border-color: #6f95cf; color: #10325f; box-shadow: inset 0 2px 3px rgba(16, 50, 95, 0.2); }
+.bore-kinds button { border-radius: 3px; background: linear-gradient(var(--bevel-top), var(--bevel-bot)); }
+.bore-kinds button.on { background: #d6e4f7; border-color: #6f95cf; color: #10325f; box-shadow: inset 0 2px 3px rgba(16, 50, 95, 0.2); }
+
+/* Champs de saisie : creusés. */
+.field { border-color: var(--frame); border-radius: 2px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08); }
+.field:focus-within { border-color: #4a7bd0; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 2px rgba(74, 123, 208, 0.2); }
+
+/* « Plus de réglages » et cartes repliables : relief au lieu des coins très arrondis. */
+.cp-more-btn { border-radius: 3px; border-color: var(--frame); background: linear-gradient(var(--bevel-top), var(--bevel-bot)); }
+.cp-more-btn:hover { background: linear-gradient(#fff, #dfe1e5); border-color: var(--frame); }
+
+/* Accueil : boutons blancs avec un liseré rouge en haut. */
+.home-btn {
+  border: 1px solid var(--frame); border-top: 4px solid var(--accent); border-radius: 3px;
+  background: linear-gradient(#fff, #f4f5f6); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.home-btn:hover { background: #fff; border-color: #8f949c; border-top-color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
+.home-unit .seg { background: #fff; }
+.ed-footer { border-top-color: #cfd2d6; background: #f3f4f5; }
+/* Écran Export dans le même style. */
+.ex-title { font: 700 18px var(--sans); }
+.ex-options { background: #fff; border-color: var(--frame); border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.ex-card { border-color: var(--frame); border-radius: 3px; background: linear-gradient(#fff, #f6f7f8); }
+.ex-card.primary { background: #fff; border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.ex-tag { border-radius: 2px; background: linear-gradient(#3a3d42, #1f2124); }
