@@ -406,6 +406,17 @@ export class ExportPage {
     this.el.cards
       .querySelectorAll<HTMLButtonElement>('[data-dl]')
       .forEach((btn) => (btn.disabled = !b.geo.valid || (SOLID_FORMATS.includes(btn.dataset.dl!) && !solid)));
+    this.markPrimary(solid);
+  }
+
+  /** Bouton rouge = le fichier de la vue regardée : STEP en 3D (si la pièce 3D existe), DXF en plan. */
+  private markPrimary(solid: boolean): void {
+    const main = this.mode === '3d' && solid ? 'step' : 'dxf';
+    this.el.cards.querySelectorAll<HTMLButtonElement>('[data-dl]').forEach((btn) => {
+      const on = btn.dataset.dl === main;
+      btn.classList.toggle('btn-p', on);
+      btn.closest('.ex-card')?.classList.toggle('primary', on);
+    });
   }
 
   private draw(): void {
