@@ -10,7 +10,7 @@ import { UNIT_ORDER, unitName } from './units';
 
 export function mountHome(root: HTMLElement, store: Store): void {
   const cur = store.state.unit;
-  document.title = 'Cam Generator';
+  document.title = 'Cam Generator — générateur de cames en ligne, gratuit (DXF, STEP, STL)';
   root.innerHTML = `
     <div class="home">
       <main class="home-main">

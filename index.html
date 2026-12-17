@@ -3,14 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Cam Generator : dessinez la loi de déplacement s(θ), la came se construit en direct. Gratuit, open source, sans compte, calculs dans le navigateur." />
+    <title>Cam Generator — générateur de cames en ligne, gratuit (DXF, STEP, STL)</title>
+    <meta name="description" content="Concevez une came à partir de sa loi de déplacement s(θ) : dessin, formule ou points. Suiveur à pointe, à galet ou plat, angle de pression, R0 minimal, animation, export DXF, STEP, STL, 3MF. Gratuit, open source, sans compte." />
+    <link rel="canonical" href="https://camgenerator.github.io/" />
+    <meta name="theme-color" content="#c4161c" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <title>Cam Generator</title>
+
+    <!-- Aperçu quand le lien est partagé (réseaux sociaux, messageries) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cam Generator" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://camgenerator.github.io/" />
+    <meta property="og:title" content="Cam Generator — générateur de cames en ligne" />
+    <meta property="og:description" content="Dessinez la loi s(θ), la came se construit en direct. Angle de pression, R0 minimal, animation, export DXF, STEP, STL. Gratuit et open source." />
+    <meta property="og:image" content="https://camgenerator.github.io/apercu-partage.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Cam Generator : une came rouge, son suiveur et sa loi de mouvement" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Description pour les moteurs de recherche (schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cam Generator",
+        "url": "https://camgenerator.github.io/",
+        "description": "Générateur de cames circulaires en ligne : loi de déplacement s(θ), profil de came, angle de pression, animation et export DXF, STEP, STL, 3MF.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Navigateur web",
+        "inLanguage": "fr",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://camgenerator.github.io/logo-carre-1024.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- Texte affiché avant le chargement du site (et lu par les moteurs de recherche) ; remplacé par l'accueil. -->
+      <main class="seo-intro">
+        <h1>Cam Generator — générateur de cames en ligne</h1>
+        <p>Cam Generator conçoit une came circulaire à partir de sa loi de déplacement s(θ). Vous écrivez une formule, dessinez la courbe à la souris (droites, arcs, splines) ou saisissez des points, et la came se construit en direct.</p>
+        <p>Le site gère les suiveurs à pointe, à galet et plats, ainsi que les cames à rainure. Il vérifie l’angle de pression, calcule le rayon de base minimal R0, la courbure et la paroi autour de l’axe, et anime la came avec la vitesse et l’accélération du suiveur.</p>
+        <p>Vous exportez la came en DXF, STEP, STL, 3MF, SVG ou CSV pour la découpe laser, l’usinage, l’impression 3D ou un logiciel de CAO comme SolidWorks, Fusion 360 ou FreeCAD.</p>
+        <p>Gratuit, open source (licence MIT), sans compte : tous les calculs se font dans votre navigateur.</p>
+        <noscript><p>Ce site a besoin de JavaScript : activez-le dans votre navigateur pour concevoir votre came.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

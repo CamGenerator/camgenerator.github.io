@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Image d'aperçu de partage (Open Graph, 1200 × 630) : logo + titre + phrase, dans le style Atelier CAO. -->
+<html lang="fr"><head><meta charset="utf-8"><title>Aperçu de partage</title></head>
+<body style="margin:0;background:#888">
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d');
+const img = new Image();
+img.onload = async () => {
+  // Fond gris clair de l'application, bande rouge du logo en haut.
+  g.fillStyle = '#e9eaec'; g.fillRect(0, 0, 1200, 630);
+  g.fillStyle = '#ffffff'; g.fillRect(40, 40, 1120, 550);
+  g.strokeStyle = '#a9adb4'; g.lineWidth = 2; g.strokeRect(40, 40, 1120, 550);
+  g.fillStyle = '#c4161c'; g.fillRect(40, 40, 1120, 8);
+  g.drawImage(img, 70, 85, 480, 480);
+  g.fillStyle = '#202122';
+  g.font = 'bold 74px Arial, Helvetica, sans-serif';
+  g.fillText('Cam Generator', 560, 250);
+  g.fillStyle = '#c4161c'; g.fillRect(564, 278, 120, 6);
+  g.fillStyle = '#3a3d40';
+  g.font = '34px Arial, Helvetica, sans-serif';
+  ['Générateur de cames en ligne', 'Loi s(θ) → came → DXF, STEP, STL'].forEach((t, i) => g.fillText(t, 564, 345 + i * 50));
+  g.fillStyle = '#54595d';
+  g.font = '26px Arial, Helvetica, sans-serif';
+  g.fillText('Gratuit · open source · sans compte', 564, 480);
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  const res = await fetch('/save/apercu-partage.png', { method: 'POST', body: blob });
+  document.title = await res.text();
+};
+img.src = '/public/logo-512.png';
+</script></body></html>
