@@ -35,7 +35,7 @@ export function topbarHtml(active: Page): string {
   };
   const moreOn = active === 'animation' || active === 'machine';
   return `<header class="topbar">
-    <a class="brand" href="#/"><img class="brand-logo" src="/favicon-64.png" alt="" width="28" height="28" />Cam Generator</a>
+    <a class="brand" href="#/"><img class="brand-logo" src="./favicon-64.png" alt="" width="28" height="28" />Cam Generator</a>
     <div class="nav-wrap">
       <nav class="steps" aria-label="Étapes">
         ${step(1, 'loi', 'Loi s(θ)', `#/editeur/${lastEditorTab}`)}
@@ -58,4 +58,4 @@ export function topbarHtml(active: Page): string {
 
 export const FOOTER_HTML = `<footer class="ed-footer">Gratuit · open source (licence MIT) · sans compte · sans crédits · tous les calculs se font dans votre navigateur${
   donateLink() ? ` · ${donateLink()}` : ''
-}</footer>`;
+} · <a href="#/mentions-legales">Mentions légales</a></footer>`;

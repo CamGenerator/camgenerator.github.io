@@ -12,6 +12,7 @@ import { MachinePage } from './ui/machinePage';
 import { CamPage } from './ui/camPage';
 import { Editor, isTab, type TabId } from './ui/editor';
 import { mountHome } from './ui/home';
+import { mountLegal } from './ui/legal';
 import { mountMobileNotice } from './ui/mobileNotice';
 import { installHelp } from './ui/help';
 import { Store } from './ui/store';
@@ -87,6 +88,11 @@ function route(): void {
       animPage = new AnimPage(app, store);
     }
     window.scrollTo(0, 0);
+    return;
+  }
+  if (parts[0] === 'mentions-legales') {
+    clear();
+    mountLegal(app);
     return;
   }
   clear();

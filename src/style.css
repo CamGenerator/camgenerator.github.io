@@ -699,3 +699,10 @@ h3.section { font: 700 13.5px var(--sans); text-transform: none; border-bottom-c
 .ex-plan-extras[hidden] { display: none; }
 .ex-plan-extras .check { grid-column: auto; color: var(--text); font-size: 13px; cursor: pointer; }
 .ex-plan-lbl { font-weight: 700; font-size: 12.5px; color: var(--text2); }
+
+/* ---------- Mentions légales ---------- */
+.legal { max-width: 760px; margin: 0 auto; padding: 28px 24px 48px; line-height: 1.55; }
+.legal h1 { font-family: Arial, Helvetica, sans-serif; font-size: 26px; margin: 8px 0 18px; }
+.legal h2 { font-family: Arial, Helvetica, sans-serif; font-size: 17px; margin: 24px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #cfd2d6; }
+.legal p { margin: 6px 0; }
+.legal-back { font-size: 14px; }
