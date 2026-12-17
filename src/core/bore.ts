@@ -8,7 +8,8 @@
  * - `dflat`   : double méplat (arbre « DD »), `across` = distance entre les deux plats ;
  * - `key`     : rainure de clavette (largeur `keyW`, profondeur `keyT` dans le moyeu) ;
  * - `polygon` : polygone régulier à `sides` côtés, D = cote sur plats (Ø du cercle inscrit).
- * Les méplats, la clavette et un côté du polygone sont tournés vers l'angle polaire ψ (repère 0°).
+ * Les méplats, la clavette et un côté du polygone sont tournés vers l'angle polaire ψ (repère 0°),
+ * plus l'orientation `angle` de l'axe.
  */
 
 import { TWO_PI } from './angles';
@@ -43,8 +44,9 @@ export function boreShape(bore: Bore, psi: number): ShapeCircle | ShapePath | nu
   if (!hasHole(bore)) return null;
   const R = bore.D / 2;
   if (bore.kind === 'round') return { cx: 0, cy: 0, r: R };
-  const c = Math.cos(psi);
-  const s = Math.sin(psi);
+  const phi = psi + (Number.isFinite(bore.angle) ? bore.angle! : 0);
+  const c = Math.cos(phi);
+  const s = Math.sin(phi);
   // Repère local : u le long de ψ, v perpendiculaire.
   const P = (u: number, v: number, bulge = 0): PathVertex => ({ x: u * c - v * s, y: u * s + v * c, bulge });
   if (bore.kind === 'flat') {
@@ -89,7 +91,8 @@ export function boreShape(bore: Bore, psi: number): ShapeCircle | ShapePath | nu
 export function boreOuterRadius(bore: Bore): number {
   if (!hasHole(bore)) return 0;
   const R = bore.D / 2;
-  if (bore.kind === 'key') return R + Math.max(0, bore.keyT);
+  // Clavette : les coins du fond de la rainure sont plus loin que son milieu.
+  if (bore.kind === 'key') return Math.hypot(R + Math.max(0, bore.keyT), Math.min(Math.max(0, bore.keyW) / 2, R * 0.999));
   if (bore.kind === 'polygon') return R / Math.cos(Math.PI / polygonSides(bore));
   return R;
 }
@@ -121,6 +124,51 @@ export function boreOutline(bore: Bore, psi: number, nArc = 144): Pt[] {
     for (let k = 1; k < steps; k++) out.push(pointOnPiece(a, b, a.bulge, k / steps));
   }
   return out;
+}
+
+/** Distance du point p au segment [a, b]. */
+function segDist(p: Pt, a: Pt, b: Pt): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const l2 = dx * dx + dy * dy;
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0;
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+}
+
+/** Le point p est-il dans le polygone fermé ? (règle pair-impair) */
+function inPolygon(p: Pt, poly: readonly Pt[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i];
+    const b = poly[j];
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+/** Plus petite distance des points de `pts` au contour fermé `poly`. */
+function minDistTo(pts: readonly Pt[], poly: readonly Pt[]): number {
+  let d = Infinity;
+  for (const p of pts) {
+    for (let i = 0; i < poly.length; i++) {
+      const v = segDist(p, poly[i], poly[(i + 1) % poly.length]);
+      if (v < d) d = v;
+    }
+  }
+  return d;
+}
+
+/**
+ * Paroi réelle entre l'alésage (orienté) et le profil fermé `profile` : plus petite distance entre
+ * les deux contours, comptée négative si l'alésage sort du profil. null sans trou ou sans profil.
+ * Le profil est une suite de cordes, intérieures à la vraie courbe : la valeur est par défaut.
+ */
+export function boreClearance(profile: readonly Pt[], bore: Bore, psi: number, nArc = 144): number | null {
+  if (!hasHole(bore) || profile.length < 3) return null;
+  const hole = boreOutline(bore, psi, nArc);
+  const d = Math.min(minDistTo(hole, profile), minDistTo(profile, hole));
+  const out = hole.some((p) => !inPolygon(p, profile)) || profile.some((p) => inPolygon(p, hole));
+  return out ? -d : d;
 }
 
 /** Nom court de la forme de l'axe, pour les textes. */

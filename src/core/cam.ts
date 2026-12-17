@@ -40,6 +40,11 @@ export interface Bore {
   keyT: number;
   /** Polygone : nombre de côtés (3 à 12, 6 par défaut) ; D = cote sur plats */
   sides?: number;
+  /**
+   * Orientation (rad, sens trigo) des méplats, de la clavette ou du polygone, comptée depuis la
+   * direction du suiveur au repos ; 0 (par défaut) = tourné vers le suiveur.
+   */
+  angle?: number;
 }
 
 export interface Friction {
@@ -680,4 +685,59 @@ export function analyzeCam(
           }
         : null,
   };
+}
+
+/**
+ * Paroi réelle autour d'un alésage orienté (méplat, clavette, polygone) : l'analyse de base suppose
+ * le pire cas (fond de clavette face au point le plus bas du profil, quelle que soit l'orientation).
+ * `clearanceAt(R0, coarse)` donne la plus petite distance entre l'alésage orienté et le profil réel
+ * pour ce R0 (null : profil impossible) ; `coarse` = calcul plus léger, pendant la dichotomie.
+ * La paroi retenue est la plus grande des deux valeurs (le pire cas reste une borne vraie), et le
+ * R0 minimal imposé par la paroi est recherché par dichotomie entre les autres contraintes et le pire cas.
+ */
+export function withRealWall(
+  a: CamAnalysis,
+  cfg: Pick<CamConfig, 'R0' | 'bore' | 'wallMin'>,
+  range: { min: number; max: number } | null,
+  clearanceAt: (R0: number, coarse: boolean) => number | null,
+): CamAnalysis {
+  if (!a.wall || !hasHole(cfg.bore) || cfg.bore.kind === 'round') return a;
+  const now = clearanceAt(cfg.R0, false);
+  if (now === null) return a;
+  const tol = wallTolerance(cfg, range);
+  const need = Math.max(0, cfg.wallMin);
+  // Pire cas pour un autre R0 : il suit R0 (le profil grandit d'autant à s_min).
+  const worst = (R0: number) => a.wall!.value + (R0 - cfg.R0);
+  const value = Math.max(a.wall.value, now);
+  const wall = { value, min: a.wall.min, ok: value >= a.wall.min - tol, breaks: value <= 0 };
+
+  const r0 = a.r0;
+  const others = Math.max(r0.alpha, r0.curvature);
+  let w = r0.wall;
+  if (w > others) {
+    const ok = (R0: number) => {
+      const d = clearanceAt(R0, true);
+      return d !== null && Math.max(d, worst(R0)) >= need - tol;
+    };
+    let lo = others;
+    let hi = w;
+    if (ok(lo)) hi = lo;
+    else
+      for (let k = 0; k < 40 && hi - lo > 1e-6 * Math.max(hi, 1e-9); k++) {
+        const mid = (lo + hi) / 2;
+        if (ok(mid)) hi = mid;
+        else lo = mid;
+      }
+    w = hi;
+  }
+  const base = Math.max(0, -(range ? range.min : 0));
+  const min = Math.max(base, r0.alpha, w, r0.curvature);
+  let governing: R0Constraint | null = null;
+  const t = 1e-12 * Math.max(min, 1);
+  if (min > base + t) {
+    if (r0.alpha >= min - t) governing = 'alpha';
+    else if (r0.curvature >= min - t) governing = 'curvature';
+    else governing = 'wall';
+  }
+  return { ...a, wall, r0: { ...r0, wall: w, min, governing } };
 }

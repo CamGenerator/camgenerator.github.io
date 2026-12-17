@@ -262,13 +262,14 @@ describe('alésage et paroi', () => {
     expect(keyDefaults(400).w).toBe(100);
   });
 
-  it('paroi = R0 + s_min − rayon de l’alésage (fond de clavette compris)', () => {
+  it('paroi = R0 + s_min − rayon de l’alésage (coins du fond de clavette compris)', () => {
     const round = analyzeCam(S, config({ R0: 30, bore: { D: 20, kind: 'round', across: 0, keyW: 0, keyT: 0 }, wallMin: 5 }));
     expect(round.wall!.value).toBeCloseTo(20, 9);
     expect(round.wall!.ok).toBe(true);
     const key = analyzeCam(S, config({ R0: 30, bore: { D: 20, kind: 'key', across: 0, keyW: 6, keyT: 2.8 }, wallMin: 5 }));
-    expect(key.wall!.value).toBeCloseTo(17.2, 9);
-    expect(key.r0.wall).toBeCloseTo(10 + 2.8 + 5, 3);
+    // Pire cas : les coins du fond de rainure, à √(12,8² + 3²) de l'axe.
+    expect(key.wall!.value).toBeCloseTo(30 - Math.hypot(12.8, 3), 9);
+    expect(key.r0.wall).toBeCloseTo(Math.hypot(12.8, 3) + 5, 3);
     const thin = analyzeCam(S, config({ R0: 12, bore: { D: 20, kind: 'round', across: 0, keyW: 0, keyT: 0 }, wallMin: 5 }));
     expect(thin.wall!.ok).toBe(false);
     expect(thin.wall!.breaks).toBe(false);

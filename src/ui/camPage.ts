@@ -30,6 +30,7 @@ type FieldKey =
   | 'thetaF'
   | 'Da'
   | 'boreSides'
+  | 'boreAngle'
   | 'flatAcross'
   | 'keyW'
   | 'keyT'
@@ -281,6 +282,9 @@ export class CamPage {
         ${field('keyW', 'Largeur de clavette b', 'mm')}
         ${field('keyT', 'Profondeur t2 (moyeu)', 'mm')}
       </div>
+      <div class="cp-grid" data-bore="flat dflat key polygon">
+        ${field('boreAngle', 'Orientation de l’axe', '°')}
+      </div>
       <details class="cp-more" data-ref="more"${open ? ' open' : ''}>
       <summary class="cp-more-btn"><span class="cp-more-title">Plus de réglages</span>
         <span class="cp-more-sub">encombrement, angle limite, frottement</span></summary>
@@ -377,6 +381,9 @@ export class CamPage {
     );
     set('boreSides', String(st.boreSides));
     note('boreSides', POLYGON_NAMES[n] ? `axe ${POLYGON_NAMES[n]}` : '3 à 12');
+    const baDeg = Math.round((((radToDeg(st.boreAngle) % 360) + 360) % 360) * 1e6) / 1e6;
+    set('boreAngle', show(baDeg));
+    note('boreAngle', '0° = vers le suiveur, sens trigo.');
     set('flatAcross', st.flatAcross === null ? '' : showU(st.flatAcross), Da > 0 ? auto(flatDefault(Da, kind)) : '');
     const key = keyDefaults(Da);
     set('keyW', st.keyW === null ? '' : showU(st.keyW), Da > 0 ? auto(key.w) : '');
@@ -435,6 +442,11 @@ export class CamPage {
       case 'Dmax':
         if (text === '') patch[key] = 0;
         else if (v >= 0) patch[key] = v;
+        else return bad();
+        break;
+      case 'boreAngle':
+        if (text === '') patch.boreAngle = 0;
+        else if (Number.isFinite(v)) patch.boreAngle = degToRad(((v % 360) + 360) % 360);
         else return bad();
         break;
       case 'boreSides':
@@ -671,7 +683,9 @@ export class CamPage {
     if (c.wall) {
       if (c.wall.breaks)
         lines.push(
-          `<div class="errline">L’axe dépasse le profil : rayon de l’axe ${L(c.rInner - c.wall.value)} ≥ rayon mini du profil R0 + s min = ${L(c.rInner)}. Réduisez l’axe ou augmentez D0 (D0 > ${L(2 * (cfg.R0 - c.wall.value))}).</div>`,
+          cfg.bore.kind !== 'round'
+            ? `<div class="errline">L’axe dépasse le profil de ${L(-c.wall.value)}. Réduisez l’axe, tournez-le (orientation) ou augmentez D0.</div>`
+            : `<div class="errline">L’axe dépasse le profil : rayon de l’axe ${L(c.rInner - c.wall.value)} ≥ rayon mini du profil R0 + s min = ${L(c.rInner)}. Réduisez l’axe ou augmentez D0 (D0 > ${L(2 * (cfg.R0 - c.wall.value))}).</div>`,
         );
       else if (!c.wall.ok)
         lines.push(

@@ -336,7 +336,7 @@ const HELP: Record<HelpId, Help> = {
   },
   bore: {
     title: 'Axe de la came',
-    text: 'Le trou au centre de la came, où passe l’arbre qui la fait tourner. Sa forme (rond, méplat, clavette…) empêche la came de glisser autour de l’arbre.',
+    text: 'Le trou au centre de la came, où passe l’arbre qui la fait tourner. Sa forme (rond, méplat, clavette…) empêche la came de glisser autour de l’arbre. L’orientation tourne le méplat, la clavette ou le polygone : placez-les face à une partie épaisse du profil.',
     svg: drawBore(),
   },
   flatAcross: {

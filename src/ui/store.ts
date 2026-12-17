@@ -7,6 +7,7 @@ import { analyzeSketch, type LawAnalysis } from '../core/analysis';
 import { degToRad } from '../core/angles';
 import {
   analyzeCam,
+  withRealWall,
   innerRadius,
   maxBoreDiameter,
   flatDefault,
@@ -22,7 +23,7 @@ import { camGeometry, type CamGeometry } from '../core/camGeometry';
 import { createHistory, type History } from '../core/history';
 import { isExportUnit, isQuality, type ExportUnit, type Quality, type TraceMode } from '../core/exporters';
 import { kinematics, lawShocks, type Kinematics } from '../core/kinematics';
-import { boreOuterRadius, hasHole } from '../core/bore';
+import { boreClearance, boreOuterRadius, hasHole } from '../core/bore';
 import { isLawKind } from '../core/laws';
 import type { Sense } from '../core/profile';
 import type { Pt } from '../core/arcs';
@@ -100,6 +101,8 @@ export interface EditorState {
   boreKind: BoreKind;
   /** Axe polygonal : nombre de côtés (3 à 12) */
   boreSides: number;
+  /** Orientation des méplats, de la clavette ou du polygone (rad, sens trigo ; 0 = vers le suiveur) */
+  boreAngle: number;
   flatAcross: number | null;
   keyW: number | null;
   keyT: number | null;
@@ -165,6 +168,7 @@ export const CAM_KEYS = [
   'Da',
   'boreKind',
   'boreSides',
+  'boreAngle',
   'flatAcross',
   'keyW',
   'keyT',
@@ -223,6 +227,7 @@ function defaultState(): EditorState {
     Da: 0,
     boreKind: 'point',
     boreSides: 6,
+    boreAngle: 0,
     flatAcross: null,
     keyW: null,
     keyT: null,
@@ -306,6 +311,7 @@ export function camConfigOf(st: EditorState): CamConfig {
       keyW: st.keyW ?? key.w,
       keyT: st.keyT ?? key.t,
       sides: st.boreSides,
+      angle: st.boreAngle,
     },
     Dmax: st.Dmax > 0 ? st.Dmax : 0,
     wallMin: st.wallMin ?? wallDefault(st.boreKind === 'point' ? 0 : Da),
@@ -367,7 +373,13 @@ export class Store {
     if (c && c.law === law && c.key === key) return c.result;
     const range = sRangeOf(this.state.sketch, law.samples);
     const corners = law.corners.map((c) => c.theta);
-    const result = analyzeCam({ samples: law.samples, d1: law.derivs.d1, d2: law.derivs.d2, corners }, cfg, range);
+    const base = analyzeCam({ samples: law.samples, d1: law.derivs.d1, d2: law.derivs.d2, corners }, cfg, range);
+    // Alésage orienté (méplat, clavette, polygone) : paroi mesurée sur le vrai profil.
+    const src = sketchSource(this.state.sketch);
+    const result = withRealWall(base, cfg, range, (R0, coarse) => {
+      const geo = !coarse && R0 === cfg.R0 ? this.camGeometry() : camGeometry(src, { ...cfg, R0 }, 360);
+      return geo.valid ? boreClearance(geo.real, cfg.bore, cfg.thetaF, coarse ? 72 : 144) : null;
+    });
     this.camCache = { law, key, result };
     return result;
   }
@@ -531,6 +543,7 @@ function loadCommon(st: EditorState, data: Record<string, unknown>): void {
   if (data.follower === 'knife' || data.follower === 'roller' || data.follower === 'flat') st.follower = data.follower;
   if ((BORE_KINDS as readonly unknown[]).includes(data.boreKind)) st.boreKind = data.boreKind as BoreKind;
   if (finite(data.boreSides) && data.boreSides >= 3 && data.boreSides <= 12) st.boreSides = Math.round(data.boreSides);
+  if (finite(data.boreAngle)) st.boreAngle = data.boreAngle;
   if (nonNeg(data.Da)) st.Da = data.Da;
   if (nonNeg(data.Dmax)) st.Dmax = data.Dmax;
   if (pos(data.thickness)) st.thickness = data.thickness;
